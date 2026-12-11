@@ -35,7 +35,19 @@ function metadataValue(block, field) {
 
 function slugForMarkdown(file) {
   const name = basename(file, '.md');
-  return name === 'index' ? basename(dirname(file)) : name;
+  return name === 'index' ? categorySlug(dirname(file)) : name;
+}
+
+function categorySlug(directory) {
+  return basename(directory).toLowerCase().replace(/,/g, '').replace(/\s+/g, '-');
+}
+
+function readRequiredArticle(category, slug) {
+  const file = markdownFiles.find((path) => categorySlug(dirname(path)) === category && slugForMarkdown(path) === slug);
+  if (file) return { file, source: readFileSync(file, 'utf8') };
+  const expected = join(docsRoot, category, slug + '.md');
+  fail(expected, 'required article is missing');
+  return { file: expected, source: '' };
 }
 
 function pngDimensions(file) {
@@ -102,7 +114,7 @@ for (const file of markdownFiles) {
   const isCategory = file.endsWith('/index.md');
   const isHidden = /^hidden:\s*true$/m.test(frontmatter[1]);
   if (!isCategory) {
-    const metadata = source.match(/<!-- kb-meta\n([\s\S]*?)\n-->/);
+    const metadata = source.match(/<!-- kb-meta\n([\s\S]*?)\n-->/) ?? source.match(/\{\/\* kb-meta\n([\s\S]*?)\n\*\/\}/);
     if (!metadata) {
       fail(file, 'missing kb-meta block');
     } else {
@@ -294,14 +306,13 @@ for (const file of publicScopeFiles) {
   }
 }
 
-const genericIntegration = join(docsRoot, 'integrations/add-an-integration.md');
+const genericIntegration = readRequiredArticle('integrations', 'add-an-integration');
 const providerNamePattern = /\b(?:AWS|Amazon Web Services|Azure|Google Cloud|GCP|Oracle Cloud|VMware)\b/i;
-if (providerNamePattern.test(readFileSync(genericIntegration, 'utf8'))) {
-  fail(genericIntegration, 'provider-neutral integration guide contains a provider name');
+if (providerNamePattern.test(genericIntegration.source)) {
+  fail(genericIntegration.file, 'provider-neutral integration guide contains a provider name');
 }
 
-const productMapFile = join(docsRoot, 'start-here/product-map-and-terminology.md');
-const productMap = readFileSync(productMapFile, 'utf8');
+const { file: productMapFile, source: productMap } = readRequiredArticle('start-here', 'product-map-and-terminology');
 const productModelSource = join(root, 'media/diagrams/organization-model.d2');
 const productModelSvg = join(root, 'media/diagrams/organization-model.svg');
 const organizationModelUrl = (publishingManifest?.assets || []).find((asset) => asset.id === 'organization-model')?.publishedUrl;
