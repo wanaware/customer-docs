@@ -100,6 +100,11 @@ function roundedMask(width, height, radius) {
 }
 
 async function writePngUnderLimit(pipeline, output) {
+  // Preserve text and UI colors whenever a lossless PNG fits the existing cap.
+  await pipeline.clone().png({ compressionLevel: 9, adaptiveFiltering: true }).toFile(output);
+  const losslessSize = (await stat(output)).size;
+  if (losslessSize <= MAX_BYTES) return losslessSize;
+
   const attempts = [
     { colours: 256, quality: 92, dither: 0.65 },
     { colours: 192, quality: 88, dither: 0.55 },

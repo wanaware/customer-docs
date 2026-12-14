@@ -16,8 +16,8 @@
     { "article": "/docs/verify-imported-inventory", "screenshotId": "assets-inventory", "after": "3. Search for a known source identifier." },
     { "article": "/docs/verify-imported-inventory", "screenshotId": "assets-details", "after": "5. Confirm its name, Asset Type, provider, source account context, and important detail fields." },
 
-    { "article": "/docs/add-an-asset", "screenshotId": "assets-create-type-cards", "after": "3. Find and choose the **Asset Type**. Use **Cards** when the icon and description help distinguish similar types, or switch to **List** to scan names in a compact table. **All**, **Global**, and **Custom** filter the picker; they do not change the saved Asset." },
-    { "article": "/docs/add-an-asset", "screenshotId": "assets-create-type-list", "after": "The Cards view keeps each Asset Type's icon and explanation visible. The blue outline and check mark identify the current selection." },
+    { "article": "/docs/add-an-asset", "screenshotId": "assets-create-type-cards", "after": "3. Find and choose the **Asset Type**. Search to narrow the results, filter with **All**, **Global**, or **Custom**, and switch between **Cards** and **List** as needed." },
+    { "article": "/docs/add-an-asset", "screenshotId": "assets-create-type-list", "after": "Use **Cards** when the icon and description help distinguish similar types. Selecting a type opens **General details**." },
     { "article": "/docs/add-an-asset", "screenshotId": "assets-create", "after": "7. Complete the required type-specific fields. For a catalog-backed field, select an existing catalog entry rather than typing a near-duplicate." },
     { "article": "/docs/add-an-asset", "screenshotId": "assets-create-success", "after": "**Expected result:** WanAware displays **Asset Added!** and identifies whether the record was added to Inventory or Discovery." },
     { "article": "/docs/bulk-upload-assets", "screenshotId": "assets-bulk-import", "after": "2. Select **+ Add Asset → Add Bulk Asset**." },
