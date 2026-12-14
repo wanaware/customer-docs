@@ -57,7 +57,7 @@ release-status: draft
 | -------------------- | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------ |
 | **Asset Type**       | Required. Choose the existing type that defines the Asset's fields and icon.                                 | Your data model or administrator.                            |
 | **Status**           | Required. Choose **Inventory** for a maintained Asset or **Discovery** for a record that still needs review. | Your team's review process.                                  |
-| **Asset Name**       | Required. Enter a durable name that distinguishes this Asset from similar records.                           | Approved inventory or source system.                         |
+| **Asset Name**       | Optional. Enter a name you can search for later, or leave the field blank to generate one.                 | Approved inventory or source system.                         |
 | **Data Tags**        | Optional. Add searchable labels using your team's naming convention.                                         | Your tagging standard.                                       |
 | **Structure Tags**   | Optional. Select an existing Structure Tag that places the Asset in the intended hierarchy.                  | **Functions → Structures**.                                  |
 | Type-specific fields | Complete every field marked required. Formats and choices come from the selected Asset Type.                 | Source records, the accountable owner, or a Service Catalog. |
@@ -85,18 +85,18 @@ release-status: draft
 
 1. Open **Functions → Assets → Inventory** (`/assets/inventory`).
 2. Select **+ Add Asset**, then **Add Manual Asset**.
-3. Find and choose the **Asset Type**. Use **Cards** when the icon and description help distinguish similar types, or switch to **List** to scan names in a compact table. **All**, **Global**, and **Custom** filter the picker; they do not change the saved Asset.
+3. Find and choose the **Asset Type**. Search to narrow the results, filter with **All**, **Global**, or **Custom**, and switch between **Cards** and **List** as needed.
 
 ![Add Asset picker in Cards view with an example Asset Type selected.](https://files.readme.io/743419e22806adfdcdba5cc4622b822cc3311facb98812330edb7817b5886759-add-asset-type-cards.png)
 
-The Cards view keeps each Asset Type's icon and explanation visible. The blue outline and check mark identify the current selection.
+Use **Cards** when the icon and description help distinguish similar types. Selecting a type opens **General details**.
 
 ![Add Asset picker in List view with an example Asset Type selected.](https://files.readme.io/b4c702e2288fed6c3e75877cbb4543af6e0e22fd26ae4f967d869cb6da735535-add-asset-type-list.png)
 
-The List view shows the same Asset Types and selection in a denser layout. Switching views does not clear the selected type, search, or Global/Custom filter. Recheck the form after selection because its fields can change.
+Use **List** to scan type names and descriptions in rows. If you chose the wrong type, select **Change type** to pick again.
 
 4. Choose **Inventory** or **Discovery** under **Status**.
-5. Enter **Asset Name** exactly as users should search for it.
+5. Enter an **Asset Name** or leave it blank to generate one.
 6. Add approved **Data Tags** and **Structure Tags**. Do not create a new spelling of an existing tag.
 7. Complete the required type-specific fields. For a catalog-backed field, select an existing catalog entry rather than typing a near-duplicate.
 
@@ -118,7 +118,7 @@ If the save fails, keep the form open, record the exact error, and correct only 
 
 1. Open the tab selected under **Status**.
 2. Clear old search text and filters.
-3. Search for the exact **Asset Name**.
+3. Search for the **Asset Name** shown on the saved record.
 4. Open the result and confirm its Asset Type, status, tags, and required details.
 5. Refresh the page and confirm the same values remain.
 
