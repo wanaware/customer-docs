@@ -286,7 +286,9 @@ for (const file of allFiles) {
   }
 }
 
-const excludedFamilyPattern = /\b(?:workers?|observability|pulse|monitors?|monitoring|fleet manager)\b/i;
+// Monitor settings expose the Worker group field. The separate Workers area
+// and internal administration tools remain outside customer documentation.
+const excludedFamilyPattern = /\b(?:workers|worker(?! groups?\b)|pulse|fleet manager)\b/i;
 const captureEnvironmentPattern = /\b(?:Harbor Meridian Systems|HMSD|Docs Demo|Demo Org)\b|demoaccount\.dev/i;
 const publicScopeFiles = [
   ...markdownFiles,
