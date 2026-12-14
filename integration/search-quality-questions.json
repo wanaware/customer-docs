@@ -10,7 +10,7 @@
     { "question": "Where should I start after signing in?", "expectedSlug": "/docs/your-first-30-minutes", "mustMention": ["Assets", "Relationship Graph"], "mustNotMention": ["internal architecture"] },
     { "question": "What can I safely change in a trial or shared evaluation workspace?", "expectedSlug": "/docs/use-the-demo-safely", "mustMention": ["sample records", "recover"], "mustNotMention": ["production credentials"] },
     { "question": "How do I add an integration?", "expectedSlug": "/docs/add-an-integration", "mustMention": ["provider adapter", "connection"], "mustNotMention": ["send credentials to Support"] },
-    { "question": "How do I bulk upload Assets or upload inventory?", "expectedSlug": "/docs/bulk-upload-assets", "mustMention": ["Upload & Validate", "Confirm & Normalize"], "mustNotMention": ["resubmit successful rows"] },
+    { "question": "How do I bulk upload Assets or upload inventory?", "expectedSlug": "/docs/bulk-upload-assets", "mustMention": ["Validate", "Confirm & Upload", "Submit changes & upload valid rows"], "mustNotMention": ["resubmit successful rows"] },
     { "question": "My Asset upload failed or has validation errors. How do I fix it?", "expectedSlug": "/docs/bulk-import-validation-failures", "mustMention": ["row", "exact error"], "mustNotMention": ["guess"] },
     { "question": "How do I move Discovery records to Inventory?", "expectedSlug": "/docs/review-discovery-and-move-assets-to-inventory", "mustMention": ["Move To Inventory", "duplicate"], "mustNotMention": [] },
     { "question": "How do I edit and save Asset details?", "expectedSlug": "/docs/populate-asset-details", "mustMention": ["unsaved-change", "refresh"], "mustNotMention": [] },

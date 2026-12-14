@@ -28,20 +28,18 @@ video-status: planned
 release-status: draft
 -->
 
-Choose the workflow that matches the number of Assets and the source of truth. Both paths require `create assets`.
+To enter one Asset or upload a spreadsheet, you need `create assets`. If another system maintains the records, check whether WanAware supports an Integration for it.
 
 ![Flow showing records moving from an Integration or bulk upload through Discovery into Inventory.](https://files.readme.io/7b7bcbd448d2c8b241488410752730034e98dbafee729a7bca8d01ed4388707a-asset-lifecycle.png)
 
 | Goal | Use | Important checkpoint |
 | --- | --- | --- |
 | Create one record and enter its details now | [Add an Asset](https://docs.wanaware.com/docs/add-an-asset) | Verify the exact name, Asset Type, and initial status after refresh. |
-| Create many records from one Asset Type | [Bulk upload Assets](https://docs.wanaware.com/docs/bulk-upload-assets) | Resolve missing or unknown columns, then reconcile every result state. |
+| Import one or more spreadsheets | [Bulk upload Assets](https://docs.wanaware.com/docs/bulk-upload-assets) | Use one Asset Type per file. Check the report before retrying any rows. |
 | Review found records before maintaining them | [Review Discovery and move Assets to Inventory](https://docs.wanaware.com/docs/review-discovery-and-move-assets-to-inventory) | Search Inventory for a duplicate before promotion. |
 | Bring records from a supported external source | [Add an Integration](https://docs.wanaware.com/docs/add-an-integration) | Verify connection status, then find imported records by stable identity. |
 
-Use manual creation for a small number of records or a one-off correction. Use bulk upload when a current template represents one Asset per row. Use an Integration when an external system remains the source of inventory data.
-
-Regardless of path, search first. A matching display name is not enough to prove two records are different; compare Asset Type, source, and stable identifiers.
+Search Inventory and Discovery before adding records. If names match, compare the Asset Type, source and unique identifiers. To correct an existing record, [edit its details](https://docs.wanaware.com/docs/populate-asset-details).
 
 ## Learn and continue
 
