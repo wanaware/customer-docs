@@ -30,39 +30,42 @@ video-status: not-planned
 release-status: draft
 -->
 
-Use the uploader's current template. Templates and required fields can change as asset types change.
+If **Validate** is unavailable, check the file and its columns first. If validation has finished, open the affected row to see the exact error. If you've already submitted the upload, check the report before you try again.
 
 ## Fast checks
 
-1. Confirm that bulk upload is enabled and visible for your account.
-2. Download a new template from the current uploader.
-3. Keep the original column names and file type.
-4. Remove blank header rows, merged cells, formulas, and hidden formatting.
-5. Use one asset per row and one value format per column.
-6. Confirm required fields for the selected asset type.
-7. Upload a small test file before a large import.
+1. In **Functions → Assets**, open the **Inventory** or **Discovery** tab you started from.
+2. Select **+ Add Asset → Add Bulk Asset**. Use **Browse templates** to compare your file with the current template for its Asset Type.
 
 ![Bulk Upload Inventory Assets page with file selection, template browsing, and the pre-upload safety message.](https://files.readme.io/01c4b1b1bc946dedd993a89a0f20fab4cb6277fa2b964cdbb814afa983b906d3-bulk-import-upload.png)
 
+3. Check the Asset Type assigned to each file. For a workbook, confirm **Worksheet** before you open **Map columns**.
+4. Look for an empty header row, a missing required column or a value in the wrong format. Keep one Asset per row.
+
 ## Common causes and fixes
 
-| Symptom | Likely cause | What to do |
-| --- | --- | --- |
-| The uploader rejects the file before preview | Unsupported format, excessive size, or unreadable file | Save a fresh copy using the accepted format and current size limit. |
-| Required field error | A required value or header is missing | Compare the rejected row with the current asset-type template. |
-| Invalid value or type | Date, number, option, or identifier format is wrong | Use the example format and allowed option value exactly. |
-| Unknown column | The file uses a renamed header or an older template | Move the data into a newly downloaded template. |
-| Duplicate error | The source identifier already exists in the file or WanAware | Remove the duplicate or update the existing record through the supported workflow. |
-| Some rows pass and some fail | Row-specific data is invalid | Correct only the rejected rows and avoid reimporting successful rows. |
+| What you see | What to check |
+| --- | --- |
+| **Needs asset type** | Choose **Assign asset type** for the file. Each file needs its own type. |
+| **Missing columns** | Open **Map columns**. If a required field has no matching column, add it to your file. |
+| **No data rows** | Check that the selected sheet has rows below its headers. |
+| **File error** or **Preview skipped** | Check the message for that file. Try a fresh CSV or XLSX copy using the current template. |
+| **Needs Review** or **Invalid** | Open the row and compare the flagged value with your source. Check dependent fields after changing a catalog choice. |
+| **Failed** | Keep the row number and exact error. Check for an existing Asset with the same identifier before retrying. |
+| **Sent for creation** | Wait for a final result. The request is still pending. |
 
 ## Verify the fix
 
-Upload the corrected file and confirm that preview validation passes. After submission, find one accepted row in Inventory or Discovery and confirm its type and source values.
+Validate the corrected file and compare the **Ready to upload** count with your source. If you edited rows in WanAware, **Submit changes & upload valid rows** can create Assets while other rows still need review.
+
+After processing, select **Download Report**. Check the rows marked **Uploaded** against the records in Inventory or Discovery.
 
 ## Known limitations
 
-Bulk upload may be hidden for a release or account. Do not try to reach an unpublished uploader through a copied URL.
+A partial upload can leave some Assets in place. Only retry rows you know didn't create records. If you can't tell what happened, keep the original file and report and contact Support.
+
+See [Bulk upload Assets](https://docs.wanaware.com/docs/bulk-upload-assets) for the full workflow.
 
 ## Get help
 
-Email [support@wanaware.com](mailto:support@wanaware.com?subject=WanAware%20bulk%20import%20validation%20help) with your company, asset type, template version or download date, rejected row numbers, exact validation messages, page URL, and timestamp and time zone. Share a minimal sanitized sample only when Support requests it. Never include credentials, secrets, or unnecessary customer data.
+Email [support@wanaware.com](mailto:support@wanaware.com?subject=WanAware%20bulk%20import%20validation%20help) with the Asset Type, affected row numbers, exact error, upload time and time zone. Remove private data before sharing a sample.

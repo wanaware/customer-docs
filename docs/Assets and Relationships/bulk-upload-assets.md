@@ -1,17 +1,17 @@
 ---
 title: Bulk upload Assets
-excerpt: Validate a current Asset template, resolve row issues, normalize accepted records, and verify the result.
+excerpt: Import CSV or XLSX files, check each row and retry only the Assets that need it.
 deprecated: false
 hidden: false
 metadata:
   title: Bulk upload Assets | WanAware Documentation
-  description: Use the Asset bulk uploader from template selection through validation, correction, normalization, and reporting.
+  description: Map columns, review corrections and check which Assets were created in Inventory or Discovery.
   keywords:
     - bulk upload assets
     - asset upload failed
     - import assets
     - upload inventory
-    - confirm and normalize
+    - confirm and upload
   robots: index
 ---
 
@@ -29,130 +29,95 @@ video-status: planned
 release-status: draft
 -->
 
-**Outcome:** Create multiple Assets from a validated CSV or XLSX file, retain a result report, and find the new records.
+**Outcome:** Import several Assets from CSV or XLSX files and check which rows created records.
 
 **For:** Customer administrators and engineers
 **Permission:** `create assets`
-**Time:** 10–30 minutes, plus background processing
-**Changes made:** Creates shared Asset records; successful rows can be created even when other rows fail
-
-## If you're stuck
-
-1. Start again from **+ Add Asset → Add Bulk Asset** and download a fresh template for the intended Asset Type.
-2. Keep the template headers unchanged, with one Asset per row and no merged cells.
-3. Resolve every item labeled **Missing** or **Unknown** before **Upload & Validate**.
-4. After validation, inspect **Invalid**, **Failed**, and **Needs Review** before selecting **Confirm & Normalize**.
-5. If submission is uncertain, search Inventory and Discovery before retrying; retrying immediately can create duplicates.
+**Time:** 10–30 minutes, plus processing time
+**Changes made:** Confirming the upload or submitting corrections can create shared Assets. You can review rows first.
 
 ## Before you start
 
-- Search for the intended Assets first, using a unique name or external identifier.
-- Split files by Asset Type. The selected type controls the template and validation rules.
-- Download the current template during this upload; a saved older copy can be stale after schema changes.
-- Decide whether the new Assets should be reviewed in Discovery or maintained in Inventory.
-- Preserve the completed source file and final report until record counts are reconciled.
-
-![Asset bulk-upload flow from Asset Type selection through validation, normalization, and report review.](https://files.readme.io/123828476154320525ce7fe4339d9d5435fecc8ace0686d2290558040ced0ee7-asset-bulk-upload-flow.png)
-
-The file is checked twice: first for recognizable columns, then row by row. **Confirm & Normalize** is the consequential step that creates accepted Assets.
-
-## Field and option guide
-
-### Information you need
-
-| UI label | What to enter or choose | Where the value comes from |
-| --- | --- | --- |
-| **Asset Type** | Required. Select the type that defines the template and row schema. **All**, **Custom**, and **Global** only filter the picker. | Existing Asset Types. |
-| **Download template** | Download a new copy after selecting the Asset Type. Use that copy for this upload. | WanAware bulk uploader. |
-| **Status** column | Use a value allowed by the template to place each row in Discovery or Inventory. | Your team's review process. |
-| Asset name column | Enter one non-empty, durable identity per row and check for duplicates before uploading. | Approved source data. |
-
-### File and row results
-
-| Result | What it means | What to do next |
-| --- | --- | --- |
-| **Recognized** | The column matches the selected template. | Confirm every intended column appears here. |
-| **Missing** | A required template column is absent. | Add the named column before continuing. |
-| **Unknown** | A header does not belong to the selected template. | Rename or remove it; do not map it by guesswork. |
-| **Valid** | The row has no blocking issue. | Continue to normalization after reviewing the values. |
-| **Needs Review** | WanAware suggests a correction or needs confirmation. | Accept the suggestion or enter the correct value. |
-| **Invalid** | A field or dependency rule failed. | Correct the field named in the row result. |
-| **Failed** | The row could not be processed. | Save the error and retry only the failed row after correction. |
-| **Corrected** | A reviewed row now passes. | Recheck the changed values before normalization. |
-
-After creation, the selected Asset Type appears in the Asset's Type column and details. The Status value determines whether the Asset appears in **Discovery** or **Inventory**.
+Search for the Assets in Inventory and Discovery to avoid duplicates. Use one Asset Type per file and one Asset per row. You can add several files in the same upload.
 
 ## Prepare and check the file
 
-1. Open **Functions → Assets → Inventory** or **Discovery**.
+1. Open **Functions → Assets**. Choose **Inventory** to add Assets directly or **Discovery** if your team needs to review them first.
 2. Select **+ Add Asset → Add Bulk Asset**.
-3. In **Add Asset in Bulk**, choose the Asset Type. Use **Custom** or **Global** to narrow the picker when helpful.
 
 ![Bulk Upload Inventory Assets page with file selection, template browsing, and the pre-upload safety message.](https://files.readme.io/01c4b1b1bc946dedd993a89a0f20fab4cb6277fa2b964cdbb814afa983b906d3-bulk-import-upload.png)
 
-Use **Select files** to stage a completed CSV or XLSX file. Use **Browse templates** when you need a current template instead; a template is not an upload result and does not create Assets by itself.
+Check the destination in the page title. If you meant to upload to Discovery and the title says **Bulk Upload Inventory Assets**, go back and start from **Discovery**.
 
-4. Download the current template.
-5. Add one Asset per row. Keep headers unchanged and preserve any provided choice or format guidance.
-6. Save as CSV or XLSX and close the spreadsheet before uploading it.
-7. Add or select the file in the uploader. If the Asset Type cannot be identified, use **Assign asset type** for that file.
-8. Review the file check:
-   - **Ready to upload** means required columns were recognized.
-   - **Fix required** means at least one missing or unknown column blocks the next step.
-   - **Preview skipped** means the uploader could not present a reliable preview; confirm the file and assignment before continuing.
+Select **browse files** to choose a completed CSV or XLSX file. If you need a template, select **Browse templates**.
 
-**Expected result:** Each staged file has an Asset Type assignment and no unresolved missing or unknown required columns.
+If your assistant needs a connection and you see **Need help connecting?**, expand it to find the **Server URL**. Use the **OAuth Client ID** only if shown.
 
-If the template is stale, replace it with a fresh download and copy values—not old headers—into the new file.
+### Match your columns
 
-## Validate and correct rows
+1. Check the Asset Type next to each file. If you see **Needs asset type**, select **Assign asset type**.
+2. For a workbook with several sheets, select **Worksheet** first. Changing sheets clears the column mapping for that file.
+3. Open **Map columns** to match your headers to the fields for this Asset Type. For example, if your sheet uses `Device name` for the Asset's name, map that column to **Asset Name**. Use **Save mapping** to reuse the choices for files with the same layout.
 
-1. Select **Upload & Validate**.
-2. Wait for validation to finish. Do not close the page while files are still uploading.
-3. Compare the total row count with the source file.
-4. Open **Needs Review** and inspect each suggestion before accepting it.
-5. Open **Invalid** and correct the named field or dependency.
-6. Open **Failed**, record each row and exact error, and decide whether those rows need a corrected retry file.
-7. Recheck **Corrected** to ensure edits did not alter the wrong field.
+**Expected result:** Each file shows **Ready to validate**. WanAware still needs to check the values in each row.
 
-**Expected result:** Every row intended for this run is **Valid** or **Corrected**, and the accepted count matches your expectation.
+### Get help formatting a file (optional)
 
-## Create and reconcile the Assets
+If you see **Format with ChatGPT** or **Format with Claude**, you can ask that assistant to check values against your catalog. Skip this step to review the file yourself.
 
-1. Select **Confirm & Normalize** only after the counts make sense.
-2. Leave the page open while the current job reports progress. Creation can continue as background processing.
-3. On completion, select **Download Report** and retain it with the submitted source file.
-4. If more files are needed, use **Start New Upload**. Otherwise select **Close**.
+1. Choose the worksheet and columns to share. Only share data your organization approves for that service. For a single file, select **Prepare this file**.
+2. Send the prompt to your assistant. If asked to connect, check the Asset Type and when access expires before you select **Connect preparation**. For Claude Team or Enterprise, an owner may need to add the connector in **admin settings** first.
+3. Return to Bulk Upload. Compare the suggestions with your file, approve the changes you want and stage the reviewed rows. You still control when the upload starts.
 
-**Expected result:** The completion summary identifies successful and failed rows. A mixed result is partial success, not an instruction to resubmit the entire file.
+## Validate the rows
 
-If the browser closes or the outcome is uncertain, search for several unique names and compare them with the report before submitting any retry.
+Select **Validate 1 file**. The number on the button matches the number of files you added. Check the row count against your spreadsheets, then select a row to see which field needs attention.
 
-## Verify
+| Status | What to do |
+| --- | --- |
+| **Ready to upload** | Check the values before creating the Asset. |
+| **Needs Review** | Compare the suggested change with your source and correct it if needed. |
+| **Invalid** | Fix the field shown in the row. If you change a catalog choice, check any fields that depend on it. |
+| **Failed** | Save the row number and exact error. Check the report before trying again. |
 
-1. Open Inventory and Discovery, starting with the status used by the file.
-2. Clear old search text and filters.
-3. Search for a unique first, middle, and last record from the file.
-4. Open each sample and confirm Asset Type, name, status, required fields, and catalog-backed choices.
-5. Reconcile source rows against successful, invalid, failed, and visible records.
+## Status and action guide
+
+Check how many rows are ready, then select the button you see. **Both actions below can create Assets.**
+
+| Button | When to use it |
+| --- | --- |
+| **Confirm & Upload** | All rows are ready and you have no pending edits. |
+| **Submit changes & upload valid rows** | You've checked your edits and want WanAware to validate them and upload the rows that pass. Other rows can stay open for review. |
+
+When processing finishes, select **Download Report** and keep it with the original file.
+
+## Verify the upload
+
+1. Check the **Uploaded** count in the summary. **Sent for creation** means WanAware is still processing those rows.
+2. Open the destination tab and search for an uploaded Asset by a unique identifier. Check its name, Asset Type and saved values.
+3. Compare the report with the original row count. Account for pending and failed rows before retrying.
+
+## If you're stuck
+
+- **Validate** is unavailable. Check each file for a missing Asset Type, empty sheet or unmapped required column.
+- **Confirm & Upload** is unavailable. Check **Needs Review**, **Invalid** and **Failed** for unresolved rows.
+- An uploaded Asset is missing. Clear filters, check the current View and search both Inventory and Discovery.
 
 ## Recover or retry
 
-- For a partial success, create a new file containing only rows that were not created.
-- For an invalid row, correct the named field using a fresh template if the schema changed.
-- For a failed row, preserve its error and row number for Support.
-- To stop before **Confirm & Normalize**, close the uploader; no normalized Assets should be created. After confirmation, treat created records as real shared data and use [Delete Assets safely](https://docs.wanaware.com/docs/delete-assets-safely) only after checking dependencies.
+Before submitting, use **Discard & Close** to leave the row review. After submitting, retry only rows you know didn't create Assets. If you're unsure, keep the report and contact Support before uploading again.
 
 ## Learn and continue
 
-- **Learn:** [Add or import Assets](https://docs.wanaware.com/docs/add-or-import-assets)
-- **In WanAware:** Open `/assets/inventory` and select **+ Add Asset → Add Bulk Asset**. Contextual help may also open from `/assets/inventory/bulk/upload` or `/assets/discovery/bulk/upload`.
+- **In WanAware:** Open **Functions → Assets → Inventory** or **Discovery**, then select **+ Add Asset → Add Bulk Asset**.
+- [Add or import Assets](https://docs.wanaware.com/docs/add-or-import-assets)
 
 ## Next steps
 
-- [Review Discovery and move Assets to Inventory](https://docs.wanaware.com/docs/review-discovery-and-move-assets-to-inventory)
-- [An Asset upload has validation errors](https://docs.wanaware.com/docs/bulk-import-validation-failures)
+- [Fix upload errors](https://docs.wanaware.com/docs/bulk-import-validation-failures)
+- [Move reviewed Assets to Inventory](https://docs.wanaware.com/docs/review-discovery-and-move-assets-to-inventory)
+- [Delete Assets safely](https://docs.wanaware.com/docs/delete-assets-safely)
 
 ## Get help
 
-Email [support@wanaware.com](mailto:support@wanaware.com?subject=Asset%20bulk-upload%20help) with your company, affected user, selected Asset Type, page URL, upload timestamp and time zone, source row number, result state, expected versus actual counts, and exact validation text. Attach a sanitized sample and report only when approved. Never send passwords, credentials, access tokens, or secret values.
+Email [support@wanaware.com](mailto:support@wanaware.com?subject=Asset%20bulk-upload%20help) with the Asset Type, upload time and time zone, affected row numbers and exact error. If Support asks for a sample, remove private data first.

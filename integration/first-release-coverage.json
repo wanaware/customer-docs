@@ -11,7 +11,7 @@
     { "surface": "Bulk upload Assets", "routeOrAction": "ui:assets-add-bulk", "permission": "create assets", "disposition": "documented", "article": "/docs/bulk-upload-assets" },
     { "surface": "Asset details", "routeOrAction": "/assets/:assetId/summary/*", "permission": "read assets; update assets for edits", "disposition": "documented", "article": "/docs/populate-asset-details" },
     { "surface": "Asset Relationships", "routeOrAction": "/assets/:assetId/summary/relationship-graph", "permission": "read assets", "disposition": "documented", "article": "/docs/view-asset-relationships" },
-    { "surface": "Add Connection", "routeOrAction": "/assets/:assetId/add-connection", "permission": "update assets", "disposition": "documented", "article": "/docs/add-a-network-connection" },
+    { "surface": "Add Connection", "routeOrAction": "ui:assets-add-connection", "permission": "create asset_network", "disposition": "documented", "article": "/docs/add-a-network-connection" },
     { "surface": "Delete Assets", "routeOrAction": "ui:assets-delete", "permission": "delete assets", "disposition": "documented", "article": "/docs/delete-assets-safely" },
     { "surface": "Asset export", "routeOrAction": "ui:assets-export", "permission": "not released", "disposition": "unpublished", "reason": "Control is not enabled in the released interface." },
     { "surface": "Asset restore", "routeOrAction": "ui:assets-restore", "permission": "not released", "disposition": "unpublished", "reason": "No released self-service restore action is exposed." },

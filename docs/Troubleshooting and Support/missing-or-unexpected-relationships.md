@@ -20,7 +20,7 @@ metadata:
 <!-- kb-meta
 content-type: troubleshooting
 audience: customer engineer, support
-permission: read assets; update assets for Add Connection
+permission: read assets and create asset_network for Add Connection
 product-area: Assets
 content-owner: Product
 review-owner: Support
@@ -31,43 +31,35 @@ video-status: not-planned
 release-status: draft
 -->
 
-A relationship can appear after both assets are present and the applicable relationship processing has finished.
+If a connection is missing from **Relationship Graph**, check which Assets the graph is showing before you create another connection.
 
 ## Fast checks
 
-1. Confirm the focused asset and company workspace.
-2. Clear graph filters and grouping.
-3. Return to the smallest graph depth, then expand gradually.
-4. Confirm that both expected Assets exist and have the correct provider IDs.
-5. Wait for active collection or import processing to finish.
-6. Compare the source properties that should connect the two assets.
+1. Open **Functions → Assets → Inventory**. Find both Assets and check their IDs. Two records can have the same name.
+2. Open the source Asset's **Relationship Graph**. Clear filters and grouping, then check the nearest connections first.
+3. If an import or collection is still running, wait for it to finish and check the graph again.
 
 ![Relationship Graph showing an example Asset, grouping controls, connected nodes, and hop-depth choices.](https://files.readme.io/e7db6b94b13b42103b48e405a82aa443fbbba2af036bdbfc2996c4d8b8170c41-asset-relationship-graph.png)
 
 ## Common causes and fixes
 
-| Symptom | Likely cause | What to do |
-| --- | --- | --- |
-| Graph is empty | Filters, permissions, processing delay, or no supported relationship | Clear the view, confirm both assets, and wait for processing. |
-| Expected asset is absent | The related asset is missing or in another workspace | Search Inventory and Discovery using its unique identifier. |
-| Connection looks wrong | Similar names hide different source identities | Compare both WanAware IDs, provider IDs, accounts, and types. |
-| Relationship disappeared | Source data changed or a related record was removed | Check the latest collection and both asset identities before editing anything. |
-| Deep graph is incomplete | The requested depth exceeds currently available relationship data | Reduce depth and identify the first missing connection. |
+| What you see | What to check |
+| --- | --- |
+| One Asset is missing | Search Discovery as well as Inventory. Check the current View and organization. |
+| The graph shows the wrong Asset | Compare the Asset IDs. For imported records, also compare the provider account and source identifiers. |
+| A discovered connection disappeared | Check whether the latest collection changed either record or the source properties that linked them. |
+| **Add connection** is missing | Check whether the source Asset supports network connections. Ask an administrator to confirm `create asset_network`. |
+| **Create Connection** is unavailable | Select **Preview Connection** and check **Conflicts** for an address or interface already in use. |
+| The wizard shows **Check status** | Select it to check the existing request before trying to create another connection. |
 
 ## Verify the fix
 
-Open both assets from the graph and confirm their source identities. The relationship should make sense using current source properties, not display names alone.
+Open the source Asset's graph and select the target. Confirm the ID matches the record you found in Inventory. For a connection you created, compare the endpoints with your preview.
 
 ## Known limitations
 
-Not every pair of assets should have a direct relationship, and not every asset type has the same relationship rules. Visual grouping does not create new relationships.
+Grouping changes the display. It doesn't create a relationship. If you need to connect two eligible Assets yourself, see [Add a supported network connection](https://docs.wanaware.com/docs/add-a-network-connection).
 
 ## Get help
 
-Email [support@wanaware.com](mailto:support@wanaware.com?subject=WanAware%20Relationship%20graph%20problem) and include:
-
-- Company, page URL, graph depth, filters, timestamp, and time zone
-- Both Asset IDs, Asset Types, provider IDs, and source account
-- Expected Relationship, actual result, and a sanitized screenshot
-
-Never send source-system credentials or secrets.
+Email [support@wanaware.com](mailto:support@wanaware.com?subject=WanAware%20Relationship%20graph%20problem) with both Asset IDs, the connection you expected, the filters you used, the time and time zone, and any error message. Remove private network details from screenshots.
